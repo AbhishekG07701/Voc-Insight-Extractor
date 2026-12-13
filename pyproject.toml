@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voc-pipeline"
+version = "0.1.0"
+description = "Fine-tuning, inference and NVIDIA NIM evaluation for support-ticket insight extraction"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.5,<3",
+  "pyyaml>=6",
+  "python-dotenv>=1.0",
+  "openai>=2.54,<4",
+  "pandas>=2.0",
+  "numpy",
+  "pyarrow>=14",
+  "datasets>=2.19",
+  "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+# Unsloth pins its own compatible torch/transformers/trl stack: install it per Unsloth's docs
+# (on Colab: `pip install unsloth`) rather than pinning versions here.
+train = ["unsloth", "trl", "transformers", "torch"]
+dev = ["pytest>=8", "ruff", "mypy", "types-PyYAML", "pandas-stubs"]
+
+[project.scripts]
+voc = "src.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["live: needs real NVIDIA NIM credentials (opt-in via VOC_LIVE_TESTS=1)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = [
+    "B904",
+    "D413",  # Missing blank line after last section
+    "EM102", # Exception must not use an f-string literal, assign to variable first
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The system prompt must stay byte-identical to the one the model was trained with.
+"src/core/prompts.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]

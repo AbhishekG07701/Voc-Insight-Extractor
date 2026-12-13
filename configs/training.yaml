@@ -1,0 +1,55 @@
+is_experiment: false
+
+paths:
+  project_root: .
+
+data:
+  load_from: hub
+  train_frac: 0.85
+  val_frac: 0.10
+  test_frac: 0.05
+  seed: 3407
+
+lora:
+  base_model_id: Qwen/Qwen3-0.6B
+  max_sequence_length: 4096
+  use_4bit_quantization: false
+  enable_thinking: false
+  lora_r: 32
+
+training:
+  global_batch_size: 32
+  per_device_batch_size: 2
+  max_steps: -1
+  num_epochs: 1
+  learning_rate: 0.0002
+  warmup_steps: 10
+  weight_decay: 0.01
+  lr_scheduler: linear
+  optimizer: adamw_8bit
+  logging_steps: 10
+  save_steps: 50
+  eval_steps: 25
+  save_total_limit: 3
+  load_best_model: true
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  completion_only_loss: true
+  prediction_loss_only: true
+  packing: false
+
+generation_eval:
+  sample_size: 32
+  max_new_tokens: 512
+  batch_size: 4
+  evaluation_frequency: 5
+
+hub:
+  private: true
+  upload_raw_dataset: false
+  upload_processed_dataset: false
+  upload_model: false
+
+logging:
+  console_level: ERROR
+  file_level: INFO

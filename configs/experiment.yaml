@@ -1,0 +1,7 @@
+output_suffix: "-test"
+training_overrides:
+  max_steps: 2
+  warmup_steps: 0
+  logging_steps: 1
+  save_steps: 1
+  eval_steps: 1

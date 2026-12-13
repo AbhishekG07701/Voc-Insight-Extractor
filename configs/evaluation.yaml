@@ -1,0 +1,34 @@
+dataset:
+  source: hub
+  split: test
+
+data:
+  seed: 3407
+  train_frac: 0.85
+  val_frac: 0.10
+  test_frac: 0.05
+
+retry:
+  max_attempts: 4
+  base_delay_seconds: 1.0
+  max_delay_seconds: 60.0
+  max_retry_after_seconds: 120.0
+
+inference:
+  model:
+    base_model_id: Qwen/Qwen3-0.6B
+    max_sequence_length: 4096
+    enable_thinking: false
+  source: hub
+  generation: { max_new_tokens: 512, batch_size: 4 }
+
+judge:
+  provider_id: nim-judge
+  base_url: https://integrate.api.nvidia.com/v1
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  api_key_env_var: NVIDIA_API_KEY
+  extra_api_key_env_vars: [NVIDIA_API_KEY_2, NVIDIA_API_KEY_3]
+  requests_per_minute: 35
+  shared_requests_per_minute: 35
+  max_concurrent_requests: 4
+  request_params: { temperature: 0.0, max_tokens: 8,192 }

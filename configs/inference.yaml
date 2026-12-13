@@ -1,0 +1,11 @@
+inference:
+  model:
+    base_model_id: Qwen/Qwen3-0.6B
+    max_sequence_length: 4096
+    enable_thinking: false
+  source: hub
+  experiment_artifact: false
+  generation:
+    max_new_tokens: 512
+    batch_size: 4
+text_column: text
